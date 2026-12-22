@@ -1,0 +1,4 @@
+APP_BUNDLE_ID = org.example.vaultsync
+// Full https URL of the privacy policy. Empty hides the link. Write // inside a URL as /$()/ because // starts a comment.
+PRIVACY_POLICY_URL =
+#include? "Local.xcconfig"

@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+.swiftpm/
+build/
+DerivedData/
+*.xcodeproj/
+Local.xcconfig
+App/Info.plist
+App/VaultSync.entitlements
+.review/
