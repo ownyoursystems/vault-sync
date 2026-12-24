@@ -45,7 +45,8 @@ The phone compares three states per file: its copy, the Mac copy, and the last s
 
 ## Limits
 
-- iOS does not let an app sync continuously in the background. Sync runs in the app or from Shortcuts.
+- iOS does not let an app sync continuously in the background. Sync runs in the app or from the Shortcuts action "Sync with Mac", which works without opening the app, for example from a personal automation. It applies the same rules as the app button and never confirms removals: when confirmation is needed, that vault is held and the dialog says so.
+- The phone must be unlocked during a sync, because the app's files are protected while it is locked. An automation that runs on a locked phone syncs nothing and says so.
 - The macOS firewall blocks incoming connections to an unsigned `vault-link`. The owner has to allow it.
 - Someone on the same network can keep the connection slots busy and so delay a sync. They cannot read or change files.
 - This is not a backup. A bad edit syncs too. Keep Time Machine or another copy.
