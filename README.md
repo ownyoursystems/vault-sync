@@ -5,13 +5,15 @@ Steps, sleep, calendar and reminders go the other way, into your Markdown daily 
 
 Free, open source, and local: no cloud, no account, no analytics. The only connection is an optional one to your own Mac.
 
+This is an iPhone app. There is no Mac app: the optional Mac side is `vault-link`, a command line tool in this repository.
+
 It is made for a notes folder that is stored on the iPhone itself, not in iCloud Drive. Apple does not allow apps to store health data in iCloud, so in an iCloud folder the app writes no Health values into notes and the Mac link refuses the folder. Calendar, reminders and saving a weight from a note to Apple Health still work there.
 
 ## Status
 
 Early development, v0.1. Tested with synthetic data only.
 The direct vault sync with a Mac ([docs/LINK.md](docs/LINK.md)) is unfinished. Pairing by QR code and a small sync work between a real iPhone and a Mac, over Wi-Fi and over a private VPN.
-Not tested: a large vault, a vault open in Obsidian, conflicts and deletions on a real iPhone, the Shortcuts action. Health, calendar and reminders were not tested on a real iPhone. There was no independent audit. Do not use it with real notes. Not in the App Store. Keep a backup of your notes.
+Not tested: a large vault, a vault open in Obsidian, conflicts and deletions on a real iPhone, the Shortcuts action. Health, calendar and reminders were not tested on a real iPhone. There was no independent audit. Because of that, try it on a copy of your notes first and keep a backup. Not in the App Store yet.
 
 ## What it does
 
@@ -33,7 +35,7 @@ Details and limits: [docs/SPEC.md](docs/SPEC.md).
 
 ## App Store status
 
-Not submitted. A built-in demo mode ("Try with sample notes") lets anyone try the full flow without Health data, a notes folder or a Mac. Privacy policy: [docs/PRIVACY.md](docs/PRIVACY.md).
+Not submitted. The planned store name is "Vault Data Sync". A built-in demo mode ("Try with sample notes") lets anyone try the full flow without Health data, a notes folder or a Mac. Privacy policy: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ## Build
 
