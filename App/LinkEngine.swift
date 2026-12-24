@@ -93,6 +93,16 @@ final class LinkEngine {
         } catch { return [error.localizedDescription] }
     }
 
+    /// For the "Sync with Mac" action: the same sync as the app button, without removals that need confirmation.
+    func syncEach() async throws -> [(vault: String, outcome: LinkOutcome)] {
+        guard PairingStore.load() != nil else { throw LinkError.remote("This iPhone is not paired with a Mac. Pair it in the app.") }
+        var results: [(vault: String, outcome: LinkOutcome)] = []
+        for vault in try vaults() {
+            do { results.append((vault.name, .synced(try await sync(vault)))) } catch { results.append((vault.name, LinkOutcome(error))) }
+        }
+        return results
+    }
+
     private nonisolated static func file(_ name: String) -> URL {
         folder.appending(path: FileStore.hash(Data(name.utf8)) + ".json")
     }

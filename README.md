@@ -13,7 +13,7 @@ It is made for a notes folder that is stored on the iPhone itself, not in iCloud
 
 Early development, v0.1. Tested with synthetic data only.
 The direct vault sync with a Mac ([docs/LINK.md](docs/LINK.md)) is unfinished. Pairing by QR code and a small sync work between a real iPhone and a Mac, over Wi-Fi and over a private VPN.
-Not tested: a large vault, a vault open in Obsidian, conflicts and deletions on a real iPhone, the Shortcuts action. Health, calendar and reminders were not tested on a real iPhone. There was no independent audit. Because of that, try it on a copy of your notes first and keep a backup. Not in the App Store yet.
+Not tested: a large vault, a vault open in Obsidian, conflicts and deletions on a real iPhone, the Shortcuts actions. Health, calendar and reminders were not tested on a real iPhone. There was no independent audit. Because of that, try it on a copy of your notes first and keep a backup. Not in the App Store yet.
 
 ## What it does
 
@@ -22,6 +22,7 @@ Not tested: a large vault, a vault open in Obsidian, conflicts and deletions on 
 - Adds a marked section with steps, sleep, resting heart rate, HRV, calendar events and reminders.
 - Shows every change before writing it.
 - Offers a Shortcuts action, so a sync can run when you close Obsidian.
+- Offers a second Shortcuts action, "Sync with Mac", that runs the Mac link without opening the app. Use it in a personal automation, for example at a time of day or when the iPhone starts charging. Removals that need confirmation are held for the app.
 
 ## How it protects your data
 
@@ -66,6 +67,28 @@ Core/.build/release/vault-link serve
 - Use it on a home network or a private VPN only. Do not forward the port to the internet.
 - A folder inside iCloud Drive is refused.
 - `vault-link status` lists shared folders and paired phones; `vault-link unpair <phone-name>` revokes a phone.
+
+#### Keep `serve` running with a LaunchAgent
+
+So that "Sync with Mac" finds the Mac without a terminal open, run `serve` at login. Save as `~/Library/LaunchAgents/<your.label>.vault-link.plist`, with absolute paths:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>your.label.vault-link</string>
+  <key>ProgramArguments</key>
+  <array><string>/absolute/path/to/Core/.build/release/vault-link</string><string>serve</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/Users/you/Library/Logs/vault-link.log</string>
+  <key>StandardErrorPath</key><string>/Users/you/Library/Logs/vault-link.log</string>
+</dict>
+</plist>
+```
+
+Load it with `launchctl bootstrap gui/(id -u) ~/Library/LaunchAgents/<your.label>.vault-link.plist` (fish syntax; in zsh or bash use `$(id -u)`). After a rebuild or `vault-link add`, restart it with `launchctl kickstart -k gui/(id -u)/your.label.vault-link`. The firewall prompt appears again after each rebuild of the unsigned tool.
 
 ## Contributing
 
