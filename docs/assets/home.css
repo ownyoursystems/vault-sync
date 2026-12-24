@@ -1,0 +1,10 @@
+.vs-hero { display: flex; align-items: center; gap: 1.4rem; margin: 0.5rem 0 1.5rem; }
+.vs-hero img { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.vs-hero h1 { margin: 0 0 0.3rem; }
+.vs-hero p { margin: 0; font-size: 1.05rem; opacity: 0.85; }
+.vs-shots p { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin: 1.5rem 0; }
+.vs-shots img { width: 100%; height: auto; border-radius: 14px; display: block; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
+@media (max-width: 720px) {
+  .vs-shots p { grid-template-columns: repeat(2, 1fr); }
+  .vs-hero { flex-direction: column; align-items: flex-start; }
+}

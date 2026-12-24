@@ -5,6 +5,8 @@ Steps, sleep, calendar and reminders go the other way, into your Markdown daily 
 
 Free, open source, and local: no cloud, no account, no analytics. The only connection is an optional one to your own Mac.
 
+Documentation: [ownyoursystems.github.io/vault-sync](https://ownyoursystems.github.io/vault-sync/).
+
 This is an iPhone app. There is no Mac app: the optional Mac side is `vault-link`, a command line tool in this repository.
 
 It is made for a notes folder that is stored on the iPhone itself, not in iCloud Drive. Apple does not allow apps to store health data in iCloud, so in an iCloud folder the app writes no Health values into notes and the Mac link refuses the folder. Calendar, reminders and saving a weight from a note to Apple Health still work there.

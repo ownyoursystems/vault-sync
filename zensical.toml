@@ -1,0 +1,52 @@
+[project]
+site_name = "Vault Sync"
+site_description = "Local-first iPhone app: Apple Health, Calendar and Reminders in your Markdown daily notes, with an optional direct link to your own Mac."
+site_url = "https://ownyoursystems.github.io/vault-sync/"
+repo_url = "https://github.com/ownyoursystems/vault-sync"
+repo_name = "ownyoursystems/vault-sync"
+edit_uri = "edit/main/docs/"
+docs_dir = "docs"
+site_dir = "site"
+extra_css = ["assets/home.css"]
+nav = [
+  { "Home" = "index.md" },
+  { "Setup" = "setup.md" },
+  { "How it works" = "SPEC.md" },
+  { "Mac link" = "LINK.md" },
+  { "Apple limits" = "limits.md" },
+  { "Development" = "development.md" },
+  { "Privacy policy" = "PRIVACY.md" },
+]
+
+[project.theme]
+language = "en"
+logo = "assets/icon.png"
+favicon = "assets/favicon.png"
+features = ["content.code.copy", "navigation.top", "search.highlight"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+accent = "indigo"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+accent = "indigo"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
