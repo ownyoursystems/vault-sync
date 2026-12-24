@@ -8,3 +8,6 @@ Local.xcconfig
 App/Info.plist
 App/VaultSync.entitlements
 .review/
+
+# Docs site build output
+site/
